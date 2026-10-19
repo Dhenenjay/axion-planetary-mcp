@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **⚠️ This project is no longer maintained.** Active development has stopped and no support or updates will be provided. The code is left here as-is for reference — feel free to fork it, build over it, or take it in a completely new direction.
+
+---
+
 <div align="center">
 
 # 🌍 Axion Planetary MCP

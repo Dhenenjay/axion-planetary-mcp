@@ -160,30 +160,3 @@ export function listMaps(): string[] {
   
   return Array.from(ids);
 }
-
-/**
- * Delete a map
- */
-export function deleteMap(id: string): void {
-  mapStore.delete(id);
-  
-  try {
-    const htmlPath = path.join(MAP_DIR, `${id}.html`);
-    if (fs.existsSync(htmlPath)) {
-      fs.unlinkSync(htmlPath);
-    }
-    const filePath = path.join(MAP_DIR, id);
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
-    }
-  } catch (e) {
-    // Ignore cleanup errors
-  }
-}
-
-/**
- * Get the map directory path (for tools that need direct file access)
- */
-export function getMapDir(): string {
-  return MAP_DIR;
-}

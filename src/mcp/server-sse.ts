@@ -5,19 +5,11 @@
  */
 
 import express, { Request, Response, NextFunction } from 'express';
-import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js';
-import {
-  ListToolsRequestSchema,
-  CallToolRequestSchema,
-} from '@modelcontextprotocol/sdk/types.js';
-import { list, get } from './registry';
+import { list } from './registry';
 import * as fs from 'fs';
-import * as path from 'path';
 import { getMap, listMaps } from './tools-aws/map-store';
-
-// Import the AWS-native tools
-import './tools-aws';
+import { createAxionServer } from './server';
 
 // Configuration
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -52,70 +44,6 @@ if (process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON) {
   } catch (e: any) {
     console.error('[SSE] Failed to setup Google credentials:', e.message);
   }
-}
-
-/**
- * Build the MCP server instance
- */
-function buildMcpServer(): Server {
-  console.log('[MCP] Initializing AXION AWS server with 6 tools...');
-  
-  const server = new Server(
-    {
-      name: 'axion-aws-mcp',
-      version: '1.0.0',
-    },
-    {
-      capabilities: {
-        tools: {},
-      },
-    }
-  );
-  
-  // Register tools handler
-  server.setRequestHandler(ListToolsRequestSchema, async () => {
-    const toolList = list();
-    console.log(`[MCP] Serving ${toolList.length} AWS-native tools`);
-    return { tools: toolList };
-  });
-  
-  // Register tool call handler
-  server.setRequestHandler(CallToolRequestSchema, async (request) => {
-    const { name, arguments: args } = request.params;
-    console.log(`[MCP] Tool called: ${name}`);
-    
-    try {
-      const tool = get(name);
-      const result = await tool.handler(args || {});
-      console.log(`[MCP] Tool ${name} completed successfully`);
-      
-      return {
-        content: [
-          {
-            type: 'text',
-            text: JSON.stringify(result, null, 2),
-          },
-        ],
-      };
-    } catch (error: any) {
-      console.error(`[MCP] Tool ${name} failed:`, error);
-      
-      return {
-        content: [
-          {
-            type: 'text',
-            text: JSON.stringify({
-              error: error.message || 'Unknown error',
-              tool: name,
-            }, null, 2),
-          },
-        ],
-        isError: true,
-      };
-    }
-  });
-  
-  return server;
 }
 
 /**
@@ -249,7 +177,7 @@ async function main() {
       };
       
       // Create and connect MCP server
-      const server = buildMcpServer();
+      const server = createAxionServer();
       await server.connect(transport);
       
     } catch (error: any) {
@@ -290,7 +218,7 @@ async function main() {
     console.log(`[SSE] ✅ Server listening on port ${PORT}`);
     console.log(`[SSE] ✅ SSE endpoint: http://localhost:${PORT}/sse`);
     console.log(`[SSE] ✅ Health check: http://localhost:${PORT}/health`);
-    console.log('[SSE] ✅ Tools: axion_data, axion_system, axion_process, axion_export, axion_map, axion_classification, axion_sar2optical');
+    console.log(`[SSE] ✅ Tools: ${list().map((t) => t.name).join(', ')}`);
   });
   
   // Handle shutdown

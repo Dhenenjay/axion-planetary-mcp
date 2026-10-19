@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "earth-engine": {
+    "axion": {
       "command": "node",
-      "args": ["C:\\Users\\YourName\\earth-engine-mcp\\mcp-consolidated.js"]
+      "args": ["/absolute/path/to/axion-planetary-mcp/sse-bridge.mjs", "https://your-host/sse", "YOUR_API_KEY"]
     }
   }
 }

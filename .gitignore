@@ -19,6 +19,9 @@
 
 # production
 /build
+/dist
+/dist-aws
+/dist-sse
 
 # misc
 .DS_Store

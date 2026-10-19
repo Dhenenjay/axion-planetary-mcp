@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Main entry point for Axion AWS MCP Server (AWS-native)
+ * Main entry point for Axion MCP Server (AWS-native, stdio transport)
  */
 
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { buildAwsServer } from './mcp/server-aws';
+import { createAxionServer } from './mcp/server';
 import { list } from './mcp/registry';
 
 async function main() {
   console.error('[MCP] Starting Axion AWS MCP Server...');
   try {
-    const server = await buildAwsServer();
+    const server = createAxionServer();
     const transport = new StdioServerTransport();
     await server.connect(transport);
     console.error('[MCP] ✅ Connected via STDIO');

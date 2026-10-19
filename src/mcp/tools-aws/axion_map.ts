@@ -108,7 +108,7 @@ export interface RegisteredLayer {
 }
 
 // Global registry of analysis layers
-export const layerRegistry: Record<string, RegisteredLayer> = {};
+const layerRegistry: Record<string, RegisteredLayer> = {};
 
 /**
  * Register a layer from any analysis tool
@@ -123,25 +123,6 @@ export function registerLayer(layer: Omit<RegisteredLayer, 'id' | 'created'>): s
   };
   console.error(`[LayerRegistry] Registered: ${id} - ${layer.name}`);
   return id;
-}
-
-/**
- * Get all registered layers
- */
-export function getRegisteredLayers(): RegisteredLayer[] {
-  return Object.values(layerRegistry);
-}
-
-/**
- * Clear old layers (optional cleanup)
- */
-export function clearOldLayers(maxAgeMs: number = 3600000) {
-  const now = Date.now();
-  for (const [id, layer] of Object.entries(layerRegistry)) {
-    if (now - layer.created.getTime() > maxAgeMs) {
-      delete layerRegistry[id];
-    }
-  }
 }
 
 // ============================================================================

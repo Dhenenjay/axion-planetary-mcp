@@ -9,17 +9,20 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/credentials/ee-key.json
-      - GCS_BUCKET=${GCS_BUCKET:-earth-engine-exports}
-      - DISABLE_THUMBNAILS=${DISABLE_THUMBNAILS:-true}
+      # API key auth (set AXION_API_KEY to enable; REQUIRE_AUTH=false disables)
+      - REQUIRE_AUTH=${REQUIRE_AUTH:-true}
+      - AXION_API_KEY=${AXION_API_KEY:-}
+      # Optional AWS for S3 exports / DynamoDB
+      # - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      # - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # - AWS_REGION=${AWS_REGION:-us-east-1}
+      # - AXION_S3_EXPORTS_BUCKET=${AXION_S3_EXPORTS_BUCKET}
     volumes:
-      # Mount credentials directory
-      - ./credentials:/app/credentials:ro
-      # Optional: Mount for persistent data
+      # Optional: mount for persistent data
       - ./data:/app/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3

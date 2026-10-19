@@ -14,11 +14,7 @@ export default defineConfig({
   platform: 'node',
   tsconfig: 'tsconfig.build.json',
   external: [
-    '@google/earthengine',
-    '@google-cloud/storage',
-    '@modelcontextprotocol/sdk',
-    'google-auth-library',
-    'googleapis'
+    '@modelcontextprotocol/sdk'
   ],
   noExternal: [],
   sourcemap: true,
