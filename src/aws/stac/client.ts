@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { STAC_ENDPOINT } from '@/src/utils/aws-config';
+import { STAC_ENDPOINT } from '../../utils/aws-config';
 
 export interface STACLink { rel: string; href: string; }
 export interface STACCollection {
