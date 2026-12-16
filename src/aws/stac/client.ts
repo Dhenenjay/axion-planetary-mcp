@@ -75,7 +75,7 @@ export function parseBbox(input?: string | number[]): [number, number, number, n
   if (!input) return undefined;
   if (Array.isArray(input) && input.length === 4) return input as [number, number, number, number];
   if (typeof input === 'string') {
-    const m = input.match(/\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*)\s*/);
+    const m = input.match(/^\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*),\s*(-?\d+\.?\d*)\s*$/);
     if (m) return [parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]), parseFloat(m[4])];
   }
   return undefined;
